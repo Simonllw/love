@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Love</title>
+
+<style>
+
+body{
+background:black;
+margin:0;
+overflow:hidden;
+color:white;
+font-family:Arial;
+}
+
+#text{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:42px;
+text-align:center;
+}
+
+.point{
+position:absolute;
+width:6px;
+height:6px;
+border-radius:50%;
+}
+
+.heart{
+background:red;
+}
+
+.star{
+background:yellow;
+}
+
+.flower{
+background:pink;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="text">我爱你 王曼琦 ❤️</div>
+
+<script>
+
+const width = window.innerWidth
+const height = window.innerHeight
+const centerX = width / 2
+const centerY = height / 2
+
+// 3秒后开始爱心
+setTimeout(()=>{
+document.getElementById("text").style.display="none"
+drawHeart()
+},3000)
+
+// 7秒后星星
+setTimeout(()=>{
+clear()
+drawStars()
+},7000)
+
+// 11秒后花
+setTimeout(()=>{
+clear()
+drawFlowers()
+},11000)
+
+
+function createPoint(x,y,cls){
+
+let p=document.createElement("div")
+p.className="point "+cls
+
+p.style.left=x+"px"
+p.style.top=y+"px"
+
+document.body.appendChild(p)
+
+}
+
+
+function drawHeart(){
+
+for(let i=0;i<6;i++){
+
+for(let t=0;t<Math.PI*2;t+=0.02){
+
+let x=16*Math.pow(Math.sin(t),3)
+let y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))
+
+createPoint(
+centerX + x*15 + (Math.random()-0.5)*200,
+centerY + y*15 + (Math.random()-0.5)*200,
+"heart"
+)
+
+}
+
+}
+
+}
+
+
+function drawStars(){
+
+for(let i=0;i<800;i++){
+
+createPoint(
+Math.random()*width,
+Math.random()*height,
+"star"
+)
+
+}
+
+}
+
+
+function drawFlowers(){
+
+for(let k=0;k<15;k++){
+
+let cx=Math.random()*width
+let cy=Math.random()*height
+
+for(let t=0;t<Math.PI*2;t+=0.1){
+
+let r=40*Math.sin(5*t)
+
+let x=r*Math.cos(t)
+let y=r*Math.sin(t)
+
+createPoint(
+cx+x,
+cy+y,
+"flower"
+)
+
+}
+
+}
+
+}
+
+
+function clear(){
+
+document.querySelectorAll(".point").forEach(e=>e.remove())
+
+}
+
+</script>
+
+</body>
+</html>
